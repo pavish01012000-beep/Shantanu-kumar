@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My AI Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+}
+header {
+  background: #6a5cff;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 20px;
+}
+.chat-box {
+  padding: 15px;
+  height: 70vh;
+  overflow-y: auto;
+}
+.msg {
+  margin-bottom: 12px;
+}
+.user {
+  text-align: right;
+}
+.user span {
+  background: #6a5cff;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-block;
+}
+.bot span {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-block;
+}
+.input-area {
+  display: flex;
+  padding: 10px;
+  background: white;
+}
+input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  margin-left: 10px;
+  padding: 10px 15px;
+  background: #6a5cff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🤖 My AI Chat</header>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="input-area">
+  <input type="text" id="userInput" placeholder="Type your message...">
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+function send() {
+  let input = document.getElementById("userInput");
+  let chat = document.getElementById("chatBox");
+
+  if(input.value === "") return;
+
+  chat.innerHTML += `
+    <div class="msg user">
+      <span>${input.value}</span>
+    </div>`;
+
+  // Fake AI reply (Demo)
+  setTimeout(() => {
+    chat.innerHTML += `
+      <div class="msg bot">
+        <span>AI Reply: "${input.value}" ka smart answer yahan aayega 😄</span>
+      </div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
